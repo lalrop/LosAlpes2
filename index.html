@@ -1000,6 +1000,148 @@
     .btt:hover { background: var(--gold-light); transform: translateY(-3px); }
 
     /* ============================================================
+       TOUR VIRTUAL (MODAL)
+    ============================================================ */
+    .tour-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background: rgba(14,22,40,.85);
+        backdrop-filter: blur(4px);
+    }
+    .tour-modal.open { display: flex; }
+    body.tour-open { overflow: hidden; }
+
+    .tour-box {
+        width: min(1120px, 100%);
+        height: min(780px, 100%);
+        display: flex;
+        flex-direction: column;
+        background: var(--navy);
+        border-radius: var(--rlg);
+        overflow: hidden;
+        box-shadow: var(--s-hard);
+    }
+    .tour-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .9rem 1.4rem;
+    }
+    .tour-ttl { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; color: var(--white); }
+    .tour-actions { display: flex; align-items: center; gap: 1rem; }
+    .tour-ext {
+        font-size: .68rem;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+        border-bottom: 1px solid rgba(201,168,108,.4);
+        padding-bottom: .2rem;
+        transition: var(--ease);
+        white-space: nowrap;
+    }
+    .tour-ext:hover { color: var(--white); border-color: var(--white); }
+    .tour-close {
+        width: 38px; height: 38px;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%;
+        background: rgba(255,255,255,.1);
+        color: var(--white);
+        font-size: 1.1rem;
+        transition: var(--ease);
+        flex-shrink: 0;
+    }
+    .tour-close:hover { background: var(--gold); }
+
+    .tour-help {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem 2rem;
+        padding: .75rem 1.4rem;
+        background: rgba(184,151,90,.14);
+        border-top: 1px solid rgba(184,151,90,.28);
+        border-bottom: 1px solid rgba(184,151,90,.28);
+    }
+    .tour-help p { font-size: .8rem; color: rgba(255,255,255,.9); line-height: 1.55; }
+
+    .tour-frame {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        background: #0e1628;
+    }
+    .tour-frame::before {
+        content: 'Cargando tour virtual…';
+        position: absolute;
+        inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        font-size: .85rem;
+        letter-spacing: .08em;
+        color: rgba(255,255,255,.55);
+    }
+    .tour-frame iframe { position: relative; width: 100%; height: 100%; border: 0; }
+
+    .tour-intro {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.1rem;
+        padding: 1.25rem;
+        background: rgba(14,22,40,.92);
+        text-align: center;
+    }
+    .tour-intro[hidden] { display: none; }
+    .tour-intro img {
+        width: auto;
+        max-width: 100%;
+        min-height: 0;
+        flex: 0 1 auto;
+        max-height: calc(100% - 7.5rem);
+        object-fit: contain;
+        border-radius: var(--r);
+        box-shadow: var(--s-hard);
+    }
+    .tour-intro p { font-size: .9rem; color: rgba(255,255,255,.88); max-width: 520px; line-height: 1.6; }
+
+    .tour-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding: .9rem 1.4rem;
+        border-top: 1px solid rgba(184,151,90,.28);
+    }
+    .tour-foot p { font-family: var(--serif); font-size: 1.1rem; color: var(--white); }
+    .tour-foot-btns { display: flex; gap: .7rem; }
+    .tour-foot .btn { padding: .7rem 1.5rem; }
+
+    @media (max-width: 768px) {
+        .tour-modal { padding: 0; }
+        .tour-box { width: 100%; height: 100%; border-radius: 0; }
+        .tour-head { padding: .7rem 1rem; }
+        .tour-help { padding: .65rem 1rem; }
+        .tour-help p { font-size: .74rem; }
+        .tour-foot { padding: .7rem 1rem; }
+        .tour-foot p { display: none; }
+        .tour-foot-btns { width: 100%; }
+        .tour-foot .btn { flex: 1; justify-content: center; padding: .7rem .8rem; }
+        .tour-ext { font-size: .62rem; }
+        .tour-ext-long { display: none; }
+        .tour-ttl { font-size: 1.1rem; }
+    }
+
+    /* ============================================================
        KEYFRAMES
     ============================================================ */
     @keyframes fadeUp {
@@ -1319,7 +1461,7 @@
                 </div>
                 <div class="mctas">
                     <a href="https://wa.me/56994447132" target="_blank" rel="noopener" class="btn btn-outline-n" style="flex:1;justify-content:center;" data-wa-msg="Hola, quiero agendar una visita para conocer el Depto. Brienz de Vista Parque Los Alpes.">Agendar Visita</a>
-                    <button class="btn btn-outline-n" style="flex:1;justify-content:center;">Tour Virtual</button>
+                    <button class="btn btn-outline-n" style="flex:1;justify-content:center;" data-tour="https://planner5d.com/panorama/share/37891238" data-tour-title="Tour Virtual · Depto. Brienz" data-tour-visit="Hola, quiero agendar una visita para conocer el Depto. Brienz de Vista Parque Los Alpes." data-tour-ask="Hola, vi el tour virtual del Depto. Brienz y quiero consultar por él en Vista Parque Los Alpes." aria-haspopup="dialog">Tour Virtual</button>
                 </div>
             </div>
         </div>
@@ -1831,6 +1973,40 @@
 
 <button class="btt" id="btt" aria-label="Volver al inicio">↑</button>
 
+<!-- ════════════════════════════════════════════════════════════
+     MODAL TOUR VIRTUAL
+════════════════════════════════════════════════════════════ -->
+<div class="tour-modal" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-hidden="true">
+    <div class="tour-box">
+        <div class="tour-head">
+            <h3 class="tour-ttl" id="tourTitle">Tour Virtual</h3>
+            <div class="tour-actions">
+                <a class="tour-ext" id="tourExt" href="#" target="_blank" rel="noopener"><span class="tour-ext-long">Abrir en </span>pantalla completa ↗</a>
+                <button class="tour-close" id="tourClose" aria-label="Cerrar tour virtual">✕</button>
+            </div>
+        </div>
+        <div class="tour-help">
+            <p>👆 Haz click en los círculos para moverte dentro del departamento.</p>
+            <p>📷 También puedes hacer click en las diferentes cámaras, en la parte inferior derecha de la pantalla.</p>
+        </div>
+        <div class="tour-frame">
+            <div id="tourFrame" style="position:absolute;inset:0;"></div>
+            <div class="tour-intro" id="tourIntro" hidden>
+                <img src="Imagenes/web/InstruccionesTour.jpg" alt="Cómo recorrer el tour: círculos blancos para avanzar y selector de cámaras abajo a la derecha">
+                <p>Haz click en los círculos para moverte. Cambia de ambiente con el selector de cámaras, abajo a la derecha.</p>
+                <button class="btn btn-gold" id="tourIntroOk">Entendido</button>
+            </div>
+        </div>
+        <div class="tour-foot">
+            <p>¿Te gustó lo que viste?</p>
+            <div class="tour-foot-btns">
+                <a class="btn btn-gold" id="tourVisit" href="#" target="_blank" rel="noopener">Agendar Visita</a>
+                <a class="btn btn-outline-w" id="tourAsk" href="#" target="_blank" rel="noopener">Consultar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <!-- ════════════════════════════════════════════════════════════
      JAVASCRIPT
@@ -1947,6 +2123,57 @@ document.querySelectorAll('.mtab').forEach(tab => {
     });
 });
 
+
+/* ─── Tour virtual (modal) ───────────────────────────────────── */
+(function () {
+    const modal   = document.getElementById('tourModal');
+    const frame   = document.getElementById('tourFrame');
+    const title   = document.getElementById('tourTitle');
+    const closeBt = document.getElementById('tourClose');
+    const intro   = document.getElementById('tourIntro');
+    const SEEN_KEY = 'tourIntroVisto';
+    let opener = null;
+
+    function introSeen() {
+        try { return localStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; }
+    }
+    function dismissIntro() {
+        intro.hidden = true;
+        try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
+    }
+
+    function openTour(btn) {
+        opener = btn;
+        title.textContent = btn.dataset.tourTitle || 'Tour Virtual';
+        document.getElementById('tourExt').href = btn.dataset.tour;
+        document.getElementById('tourVisit').href = waLink(btn.dataset.tourVisit);
+        document.getElementById('tourAsk').href = waLink(btn.dataset.tourAsk);
+        intro.hidden = introSeen();
+        const iframe = document.createElement('iframe');
+        iframe.src = btn.dataset.tour;
+        iframe.title = title.textContent;
+        iframe.allow = 'fullscreen; accelerometer; gyroscope; xr-spatial-tracking';
+        iframe.allowFullscreen = true;
+        frame.replaceChildren(iframe);
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('tour-open');
+        closeBt.focus();
+    }
+    function closeTour() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('tour-open');
+        frame.replaceChildren();
+        if (opener) opener.focus();
+    }
+
+    document.querySelectorAll('[data-tour]').forEach(btn => btn.addEventListener('click', () => openTour(btn)));
+    closeBt.addEventListener('click', closeTour);
+    document.getElementById('tourIntroOk').addEventListener('click', dismissIntro);
+    modal.addEventListener('click', e => { if (e.target === modal) closeTour(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeTour(); });
+})();
 
 /* ─── Smooth scroll (offset for fixed nav) ───────────────────── */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
