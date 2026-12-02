@@ -1152,7 +1152,6 @@
     /* ============================================================
        ENTORNO
     ============================================================ */
-    #entorno { background: var(--white); }
     .ent-inner {
         max-width: var(--max);
         margin: 0 auto;
@@ -1375,7 +1374,7 @@
     </div>
 
     <div class="ubic-strip">
-        <div class="ubic-inner">
+        <div class="ubic-inner" id="entorno">
             <div class="ubic-text rv">
                 <p class="lbl">Cómo Llegar</p>
                 <h3>Una ubicación inmejorable Osorno</h3>
@@ -1543,7 +1542,7 @@
                 </div>
                 <div class="mctas">
                     <a href="https://wa.me/56994447132" target="_blank" rel="noopener" class="btn btn-outline-n" style="flex:1;justify-content:center;" data-wa-msg="Hola, quiero agendar una visita para conocer el Depto. Lugano de Vista Parque Los Alpes.">Agendar Visita</a>
-                    <button class="btn btn-outline-n" style="flex:1;justify-content:center;">Tour Virtual</button>
+                    <button class="btn btn-outline-n" style="flex:1;justify-content:center;" data-tour="https://planner5d.com/panorama/share/38148086" data-tour-title="Tour Virtual · Depto. Lugano" data-tour-visit="Hola, quiero agendar una visita para conocer el Depto. Lugano de Vista Parque Los Alpes." data-tour-ask="Hola, vi el tour virtual del Depto. Lugano y quiero consultar por él en Vista Parque Los Alpes." aria-haspopup="dialog">Tour Virtual</button>
                 </div>
             </div>
         </div>
@@ -2181,7 +2180,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
         const t = document.querySelector(a.getAttribute('href'));
         if (!t) return;
         e.preventDefault();
-        window.scrollTo({ top: t.offsetTop - nav.offsetHeight - 8, behavior: 'smooth' });
+        const top = t.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top - nav.offsetHeight - 8, behavior: 'smooth' });
     });
 });
 
